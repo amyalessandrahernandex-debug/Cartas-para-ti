@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5dfe5">
+<title>Cartitas para mi bonita ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #d99aaf;
+  --deep-pink: #ad6d83;
+  --soft-pink: #f4dce3;
+  --cream: #fff9ee;
+  --ink: #795765;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: 'Quicksand', sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%, #fff4f5 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 85%, #efd0dc 0%, transparent 45%),
+    linear-gradient(135deg, #f8e9ed, #f1dce4 55%, #f9ebed);
+}
+
+/* Cerezos decorativos hechos con CSS */
+
+.cherry-branch {
+  position: fixed;
+  z-index: 0;
+  width: 190px;
+  height: 230px;
+  pointer-events: none;
+  opacity: .75;
+}
+
+.cherry-branch.left {
+  top: -30px;
+  left: -28px;
+  transform: rotate(-8deg);
+}
+
+.cherry-branch.right {
+  right: -35px;
+  bottom: -25px;
+  transform: rotate(175deg);
+}
+
+.stem {
+  position: absolute;
+  width: 155px;
+  height: 195px;
+  top: 0;
+  left: 15px;
+  border-left: 3px solid #a77c75;
+  border-radius: 50%;
+  transform: rotate(37deg);
+}
+
+.twig {
+  position: absolute;
+  width: 85px;
+  height: 2px;
+  background: #a77c75;
+  transform-origin: left center;
+  border-radius: 5px;
+}
+
+.twig.one { top: 54px; left: 45px; transform: rotate(-35deg); }
+.twig.two { top: 105px; left: 63px; transform: rotate(25deg); }
+.twig.three { top: 148px; left: 75px; transform: rotate(-30deg); }
+.twig.four { top: 75px; left: 30px; transform: rotate(145deg); width: 55px; }
+
+.blossom {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #c9829b 0 12%, transparent 14%),
+    radial-gradient(circle at 50% 15%, #f8d9e3 0 24%, transparent 27%),
+    radial-gradient(circle at 85% 42%, #f4c9d7 0 24%, transparent 27%),
+    radial-gradient(circle at 70% 85%, #f8d9e3 0 24%, transparent 27%),
+    radial-gradient(circle at 28% 85%, #f1c4d3 0 24%, transparent 27%),
+    radial-gradient(circle at 15% 42%, #f8d9e3 0 24%, transparent 27%);
+  filter: drop-shadow(0 2px 3px #b77c8c44);
+}
+
+.b1 { top: 25px; left: 75px; }
+.b2 { top: 65px; left: 135px; transform: scale(.8); }
+.b3 { top: 112px; left: 105px; transform: scale(1.1); }
+.b4 { top: 155px; left: 145px; transform: scale(.75); }
+.b5 { top: 92px; left: 28px; transform: scale(.7); }
+.b6 { top: 180px; left: 65px; transform: scale(.8); }
+
+/* Pétalos */
+
+.petal {
+  position: fixed;
+  z-index: 1;
+  top: -35px;
+  width: 13px;
+  height: 18px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #f9dce6, #d995aa);
+  opacity: .65;
+  pointer-events: none;
+  animation: falling linear infinite;
+}
+
+@keyframes falling {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); }
+  50% { transform: translate3d(45px, 50vh, 0) rotate(180deg); }
+  100% { transform: translate3d(-25px, 110vh, 0) rotate(360deg); }
+}
+
+/* Contenido principal */
+
+.page {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 92%);
+  margin: auto;
+  padding: 65px 0 45px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  color: #b17b8d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 12px 0 4px;
+  color: #a96f84;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 8vw, 76px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+}
+
+.subtitle {
+  color: #ad7e8e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-style: italic;
+}
+
+.intro-line {
+  width: 75px;
+  height: 1px;
+  margin: 22px auto;
+  background: #d5a4b3;
+}
+
+.description {
+  max-width: 450px;
+  margin: auto;
+  color: #94727e;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Cápsulas */
+
+.section-title {
+  margin: 42px 0 8px;
+  text-align: center;
+  color: #a96f84;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.section-description {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #a17d89;
+  font-size: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.capsule {
+  min-height: 205px;
+  padding: 24px 17px;
+  border: 1px solid #efd3dc;
+  border-radius: 17px;
+  background: rgba(255, 250, 249, .79);
+  box-shadow: 0 7px 22px #a66f8110;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.capsule:hover {
+  transform: translateY(-5px);
+  background: #fffafa;
+  box-shadow: 0 12px 28px #a66f8125;
+}
+
+.capsule:focus-visible {
+  outline: 3px solid #c9879e;
+  outline-offset: 4px;
+}
+
+/* Sobre con corazón */
+
+.envelope {
+  position: relative;
+  width: 75px;
+  height: 53px;
+  margin: 0 auto 17px;
+  border: 1px solid #d8a3b4;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #f9e6ec, #edcbd7);
+  box-shadow: 0 4px 9px #b77c8c20;
+  transition: transform .4s ease;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 0;
+  height: 0;
+  border-left: 37px solid transparent;
+  border-right: 37px solid transparent;
+  border-top: 29px solid #e5b7c6;
+  transform-origin: top center;
+  transition: transform .65s ease;
+  z-index: 2;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 48%, #d9a4b6 49%, transparent 51%),
+              linear-gradient(215deg, transparent 48%, #d9a4b6 49%, transparent 51%);
+  opacity: .75;
+}
+
+.envelope-heart {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 0;
+  width: 100%;
+  color: #bd7890;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.capsule:hover .envelope {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+.capsule h3 {
+  margin: 0 0 8px;
+  color: #a76e83;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.capsule p {
+  max-width: 235px;
+  margin: auto;
+  color: #9c7c86;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.open-hint {
+  display: inline-block;
+  margin-top: 13px;
+  color: #c18b9c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Animación de apertura */
+
+.capsule.opening .envelope {
+  transform: scale(1.12);
+}
+
+.capsule.opening .envelope::before {
+  transform: rotateX(180deg);
+}
+
+/* Pie */
+
+.footer {
+  margin-top: 52px;
+  text-align: center;
+  color: #a67c8b;
+}
+
+.footer-heart {
+  color: #c47e96;
+  font-size: 22px;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+}
+
+.footer small {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* Carta abierta */
+
+.modal {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(93, 57, 72, .48);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+
+.modal.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.letter {
+  position: relative;
+  width: min(540px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 42px 34px 34px;
+  border: 1px solid #ead8bc;
+  border-radius: 5px;
+  background:
+    linear-gradient(#fffaf0dd 1px, transparent 1px),
+    var(--cream);
+  background-size: 100% 32px;
+  box-shadow: 0 20px 70px #43263245;
+  transform: translateY(30px) scale(.94);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.visible .letter {
+  transform: translateY(0) scale(1);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f4e4e6;
+  color: #a66e82;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.letter-top {
+  text-align: center;
+  color: #c18b9c;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.letter h2 {
+  margin: 15px 0 22px;
+  color: #a76c82;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.letter-body {
+  color: #725b5e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.75;
+  white-space: normal;
+}
+
+.letter-body p {
+  margin: 0 0 17px;
+}
+
+.signature {
+  margin-top: 27px;
+  color: #b36f88;
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-style: italic;
+}
+
+.letter-bottom {
+  margin-top: 23px;
+  color: #c18b9c;
+  text-align: center;
+  font-size: 15px;
+}
+
+@media (max-width: 560px) {
+  .page { padding-top: 52px; }
+  .cards { gap: 12px; }
+  .capsule { min-height: 195px; padding: 20px 10px; }
+  .capsule h3 { font-size: 22px; }
+  .capsule p { font-size: 10px; }
+  .cherry-branch { transform: scale(.75); transform-origin: top left; }
+  .cherry-branch.right { transform: scale(.75) rotate(175deg); transform-origin: bottom right; }
+  .letter { padding: 42px 23px 28px; }
+  .letter h2 { font-size: 31px; }
+  .letter-body { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Ramas de cerezo construidas con elementos CSS -->
+<div class="cherry-branch left" aria-hidden="true">
+  <div class="stem"></div>
+  <div class="twig one"></div>
+  <div class="twig two"></div>
+  <div class="twig three"></div>
+  <div class="twig four"></div>
+  <i class="blossom b1"></i>
+  <i class="blossom b2"></i>
+  <i class="blossom b3"></i>
+  <i class="blossom b4"></i>
+  <i class="blossom b5"></i>
+  <i class="blossom b6"></i>
+</div>
+
+<div class="cherry-branch right" aria-hidden="true">
+  <div class="stem"></div>
+  <div class="twig one"></div>
+  <div class="twig two"></div>
+  <div class="twig three"></div>
+  <div class="twig four"></div>
+  <i class="blossom b1"></i>
+  <i class="blossom b2"></i>
+  <i class="blossom b3"></i>
+  <i class="blossom b4"></i>
+  <i class="blossom b5"></i>
+  <i class="blossom b6"></i>
+</div>
+
+<main class="page">
+
+  <header class="intro">
+    <div class="eyebrow">Un pequeño rincón para vos</div>
+    <h1>Para mi bonita</h1>
+    <div class="subtitle">Cartitas que esperan por vos ♡</div>
+    <div class="intro-line"></div>
+    <p class="description">
+      Hay palabras que quiero que encuentres justo cuando las necesités.
+      Por eso escribí estas pequeñas cartas: para acompañarte incluso
+      cuando no pueda estar cerquita.
+    </p>
+  </header>
+
+  <section>
+    <h2 class="section-title">Tus cápsulas del tiempo</h2>
+    <p class="section-description">
+      Elegí una cartita y abrila cuando llegue el momento.
+    </p>
+
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-heart">♡</div>
+    <p>En cada carta hay un pedacito de mí.</p>
+    <small>HECHO CON CARIÑO · AMY PARA MICHELLE</small>
+  </footer>
+
+</main>
+
+<!-- Ventana de la carta -->
+<div class="modal" id="modal" role="dialog"
+     aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter">
+    <button class="close" id="closeModal" aria-label="Cerrar carta">×</button>
+    <div class="letter-top">♡ UNA CARTA PARA VOS ♡</div>
+    <h2 id="letterTitle"></h2>
+    <div class="letter-body" id="letterBody"></div>
+    <div class="signature">Te amo, mi bonita.</div>
+    <div class="letter-bottom">♡ &nbsp; ♡ &nbsp; ♡</div>
+  </article>
+</div>
+
+<script>
+const capsules = [
+  {
+    title: "Cuando me extrañes",
+    description: "Para sentirme un poquito más cerca, incluso desde lejos.",
+    letter: `Mi bonita,
+
+Si estás leyendo esto porque me extrañás, quiero que sepas que hay algo que me gustaría que pudieras sentir: incluso cuando no estamos juntas, seguís teniendo un lugar muy especial en mis días.
+
+A veces no puedo estar ahí para contarte algo, escucharte o simplemente compartir un momento con vos. Pero eso no significa que dejés de estar presente en mis pensamientos. Hay cosas pequeñas que me recuerdan a vos y momentos normales que se vuelven más bonitos cuando pienso que algún día voy a poder contártelos.
+
+No quiero que la distancia se convierta en una medida de cuánto nos queremos. No tenemos que estar juntas a cada segundo para que lo que sentimos sea importante.
+
+Ojalá pudiera dejarte una parte de mi cariño en cada día en que me extrañés, para que recordés que sos alguien a quien quiero muchísimo.
+
+Y cuando volvamos a vernos, quiero que tengamos muchos momentos nuevos que después podamos extrañar con una sonrisa.
+
+Te amo, mi bonita.`
+  },
+  {
+    title: "Cuando discutamos",
+    description: "Para recordar que también se aprende a quererse mejor.",
+    letter: `Mi bonita,
+
+Si llegaste a esta carta después de una discusión, quiero pedirte que la leás con calma.
+
+No quiero que pensemos que una diferencia significa que lo nuestro está mal o que dejamos de querernos. Somos dos personas distintas, con sentimientos, pensamientos y maneras de entender las cosas. A veces vamos a equivocarnos, a interpretar mal algo o a no saber cómo explicar lo que nos pasa.
+
+Pero quiero aprender a escucharte de verdad, no solamente a esperar mi turno para responder. Quiero poder reconocer cuando me equivoco, pedirte perdón sin excusas y demostrar con acciones que puedo hacerlo mejor.
+
+También quiero que sepás que tus sentimientos importan. No quiero que tengás que guardarte lo que te duele por miedo a cómo voy a reaccionar.
+
+No espero que nunca discutamos. Espero que sepamos tratarnos con respeto incluso cuando no estemos de acuerdo, y que nunca usemos el cariño que nos tenemos para lastimarnos.
+
+No quiero ganar una discusión si eso significa perder la oportunidad de entenderte.
+
+Quiero que sigamos aprendiendo a construir algo bonito, pero también sano, para las dos.
+
+Te amo, mi bonita.`
+  },
+  {
+    title: "Cuando te sientas desanimada",
+    description: "Para esos días en los que te cueste creer en vos.",
+    letter: `Mi bonita,
+
+Quiero que recordés algo: no tenés que conseguir todo lo que te proponés a la primera para demostrar lo capaz que sos.
+
+Sé que hay cosas que te importan muchísimo y que a veces podés sentir nervios, presión o miedo de no conseguir lo que esperabas. Pero un resultado no puede resumir todo lo que sos, todo lo que has aprendido ni todo lo que todavía podés lograr.
+
+Si algo no sale como querías, no significa que no seas suficiente. A veces una oportunidad simplemente no es la indicada, a veces necesitamos más tiempo y otras veces aparecen caminos que ni siquiera habíamos considerado.
+
+Estoy orgullosa de que lo intentés, de que te importen tus sueños y de que sigás buscando lo que querés, incluso cuando te cuesta.
+
+No quiero que sintás que tenés que demostrarme nada. No tenés que conseguir un logro para que yo vea lo valiosa que sos.
+
+Descansá si lo necesitás. Volvé a intentarlo cuando estés lista. Y nunca confundás un día difícil con una vida sin posibilidades.
+
+Yo creo en vos, pero más importante todavía: quiero que aprendás a creer en vos misma.
+
+Te amo, mi bonita.`
+  },
+  {
+    title: "Cuando estés triste",
+    description: "Un espacio donde no tenés que fingir que todo está bien.",
+    letter: `Mi bonita,
+
+Si hoy no estás bien, no quiero que sintás que tenés que esconderlo conmigo.
+
+No tenés que encontrar las palabras correctas, explicarme todo de inmediato ni fingir que estás feliz para que podamos hablar. Podés tener días difíciles. Podés sentirte cansada, confundida o simplemente necesitar un momento para vos.
+
+Quiero conocerte también en esos días, no porque espere arreglar todo lo que te pasa, sino porque me importa cómo te sentís y quiero aprender a acompañarte de la manera que necesités.
+
+Si querés hablar, quiero escucharte. Si necesitás distraerte, podemos buscar algo que te haga bien. Y si necesitás un poquito de espacio, también quiero respetarlo.
+
+Ojalá nunca sintás que tus emociones son una molestia o que tenés que hacerte pequeña para que sea más fácil quererte.
+
+Sos una persona mucho más grande que cualquier tristeza que estés atravesando hoy. Y aunque no pueda resolver cada cosa que te preocupa, sí puedo recordarte que no tenés que aparentar estar bien todo el tiempo.
+
+Te amo, mi bonita.`
+  },
+  {
+    title: "Después de vernos",
+    description: "Para guardar un poquito más de ese momento juntas.",
+    letter: `Mi bonita,
+
+Si estás leyendo esto después de que nos vimos, probablemente todavía estoy pensando en algún detalle de nuestro encuentro.
+
+Tal vez fue una conversación, una mirada, una risa, algo que dijiste sin darle importancia o simplemente ese ratito en el que pudimos estar juntas.
+
+Me gustan esos momentos que parecen pequeños para el resto del mundo, pero que para mí terminan significando muchísimo. Porque no siempre necesitamos hacer algo extraordinario. A veces basta con compartir tiempo, conocernos un poquito más y crear recuerdos que después podamos guardar.
+
+Quiero que sepás que no doy por sentado esos ratitos. Sé que no siempre es sencillo coincidir y por eso valoro cada oportunidad que tenemos de compartir.
+
+Y si ahora toca volver a nuestras cosas, quiero que te llevés la tranquilidad de que me hizo feliz verte. No porque cada encuentro tenga que ser perfecto, sino porque fue otro momento que pudimos vivir juntas.
+
+Ojalá tengamos muchísimas historias que recordar, lugares que conocer y días que después podamos mencionar diciendo: ¿te acordás de aquella vez?
+
+Gracias por compartir tu tiempo conmigo.
+
+Te amo, mi bonita.`
+  }
+];
+
+// Crear las cápsulas
+const cardsContainer = document.getElementById("cards");
+
+capsules.forEach((capsule, index) => {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "capsule";
+  card.innerHTML = `
+    <div class="envelope">
+      <span class="envelope-heart">♥</span>
+    </div>
+    <h3>${capsule.title}</h3>
+    <p>${capsule.description}</p>
+    <span class="open-hint">Abrir mi carta ♡</span>
+  `;
+
+  card.addEventListener("click", () => openCapsule(card, capsule));
+  cardsContainer.appendChild(card);
+});
+
+// Abrir la carta después de la animación del sobre
+let opening = false;
+
+function openCapsule(card, capsule) {
+  if (opening) return;
+  opening = true;
+
+  card.classList.add("opening");
+
+  setTimeout(() => {
+    document.getElementById("letterTitle").textContent = capsule.title;
+
+    const body = document.getElementById("letterBody");
+    body.replaceChildren();
+
+    capsule.letter.split("\n\n").forEach(paragraph => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      body.appendChild(p);
+    });
+
+    document.getElementById("modal").classList.add("visible");
+    document.getElementById("closeModal").focus();
+    card.classList.remove("opening");
+    opening = false;
+  }, 650);
+}
+
+// Cerrar la carta
+function closeLetter() {
+  document.getElementById("modal").classList.remove("visible");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeLetter);
+
+document.getElementById("modal").addEventListener("click", event => {
+  if (event.target.id === "modal") closeLetter();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLetter();
+});
+
+// Crear pétalos flotantes
+const petalCount = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 19;
+
+for (let i = 0; i < petalCount; i++) {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (12 + Math.random() * 15) + "s";
+  petal.style.animationDelay = (-Math.random() * 25) + "s";
+  petal.style.opacity = (0.25 + Math.random() * 0.5).toString();
+  petal.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
+  document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
+
